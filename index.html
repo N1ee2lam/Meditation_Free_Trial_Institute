@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inner Glow – 7‑Day Trial → Premium Yoga</title>
+    <meta name="description"
+        content="Join a 7‑day free yoga & meditation trial. Build your habit, then unlock premium batches with full benefits." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7fdf9;
+            --ink: #0b1220;
+            --muted: #5b6473;
+            --brand: #0ea5e9;
+            --brand-700: #0284c7;
+            --accent: #10b981;
+            --accent-700: #059669;
+            --card: #ffffff;
+            --border: #e6eef2;
+            --ring: rgba(14, 165, 233, .35);
+            --warn: #f59e0b;
+            --danger: #ef4444;
+            --ok: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(180deg, var(--bg), #fff 35%, #fff)
+        }
+
+        a {
+            color: var(--brand);
+            text-decoration: none
+        }
+
+        a:hover {
+            color: var(--brand-700)
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 0;
+            border-radius: 14px;
+            background: var(--brand);
+            color: #fff;
+            padding: 12px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(2, 132, 199, .28)
+        }
+
+        .btn:hover {
+            background: var(--brand-700)
+        }
+
+        .btn.ghost {
+            background: #eaf6fe;
+            color: var(--brand);
+            box-shadow: none
+        }
+
+        .btn.ok {
+            background: var(--accent)
+        }
+
+        .btn.ok:hover {
+            background: var(--accent-700)
+        }
+
+        .btn.warn {
+            background: var(--warn)
+        }
+
+        .btn.warn:hover {
+            filter: brightness(.95)
+        }
+
+        .btn.danger {
+            background: var(--danger)
+        }
+
+        .btn.danger:hover {
+            filter: brightness(.95)
+        }
+
+        .chip {
+            border: 1px solid var(--border);
+            background: #f7fbff;
+            color: #1f2937;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 13px
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #ecfeff;
+            color: #075985;
+            font-size: 12px;
+            border: 1px solid #bae6fd
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            backdrop-filter: saturate(180%) blur(10px);
+            background: rgba(255, 255, 255, .9);
+            border-bottom: 1px solid #ecfeff;
+            z-index: 20
+        }
+
+        nav a {
+            font-size: 14px;
+            color: #334155;
+            margin-left: 18px
+        }
+
+        /* HERO */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 28px;
+            align-items: center;
+            padding: 42px 0
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            line-height: 1.08;
+            margin: 0 0 12px
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+            margin: 0 0 18px
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 16px
+        }
+
+        .panel img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 14px
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 26px 0
+        }
+
+        h2 {
+            margin: 0 0 6px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            gap: 18px
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px
+        }
+
+        .card h3 {
+            margin: 0 0 4px;
+            font-size: 18px
+        }
+
+        /* TIMELINE */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .step {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px
+        }
+
+        .step .num {
+            font-weight: 800;
+            color: #0ea5e9
+        }
+
+        /* PLANS */
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .plan {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            position: relative
+        }
+
+        .plan.popular {
+            border-color: #86efac;
+            box-shadow: 0 10px 36px rgba(16, 185, 129, .18)
+        }
+
+        .plan h4 {
+            margin: 0
+        }
+
+        .plan ul {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 800
+        }
+
+        /* LOCK */
+        .locked {
+            filter: grayscale(1);
+            opacity: .7;
+            position: relative
+        }
+
+        .locked::after {
+            content: "Locked – Complete 7‑day trial to unlock";
+            position: absolute;
+            inset: auto 8px 8px 8px;
+            background: rgba(2, 6, 23, .7);
+            color: #fff;
+            font-size: 12px;
+            padding: 8px;
+            border-radius: 12px;
+            text-align: center
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 6, 23, .55);
+            z-index: 50
+        }
+
+        .modal.open {
+            display: flex
+        }
+
+        .dialog {
+            width: 100%;
+            max-width: 560px;
+            background: #fff;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            padding: 20px
+        }
+
+        .dialog h3 {
+            margin: 0 0 8px
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-size: 14px
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            box-shadow: 0 0 0 4px var(--ring)
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 20px;
+            background: #0ea5e9;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            display: none;
+            z-index: 60
+        }
+
+        .toast.show {
+            display: block
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .plans {
+                grid-template-columns: 1fr
+            }
+
+            .grid.cols-3 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .grid.cols-2 {
+                grid-template-columns: 1fr
+            }
+
+            .timeline {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                display: none
+            }
+
+            .grid.cols-3 {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;">
+            <div style="display:flex;align-items:center;gap:10px">
+                <div
+                    style="width:34px;height:34px;border-radius:12px;background:linear-gradient(45deg,var(--brand),var(--accent))">
+                </div>
+                <strong id="brandName">Inner Glow Institute</strong>
+            </div>
+            <nav>
+                <a href="#trial">Free Trial</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#premium">Premium</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn" id="openTrialBtn">Start 7‑Day Trial</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div>
+                <span class="badge">New: 7‑Day Free Trial</span>
+                <h1>Build a Daily Yoga Habit — <span style="color:var(--brand)">Free for 7 Days</span></h1>
+                <p>Live classes + short recorded practices + diet tips PDF. Join now, practice daily, and when you’re
+                    ready, unlock premium batches for full results.</p>
+                <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+                    <button class="btn" id="startTrialHero">Join Free Trial</button>
+                    <a class="btn ghost" href="#benefits">See What You Get</a>
+                </div>
+                <div class="grid cols-3" style="margin-top:16px">
+                    <div class="card">
+                        <h3>Daily Reminders</h3>
+                        <p class="muted">WhatsApp alerts so you don’t miss your session.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Beginner Friendly</h3>
+                        <p class="muted">Hindi + English guidance with safe progressions.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Home + Studio</h3>
+                        <p class="muted">Join from anywhere or visit our Noida studio.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="panel"><img
+                    src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200&auto=format&fit=crop"
+                    alt="Yoga" /></div>
+        </section>
+
+        <!-- TRIAL STATUS / CTA -->
+        <section id="trial">
+            <h2>Free Trial Status</h2>
+            <p class="muted">Start your 7‑day journey. Premium unlocks automatically after trial ends.</p>
+            <div class="grid cols-3" id="trialCards">
+                <!-- dynamic -->
+            </div>
+        </section>
+
+        <!-- HABIT FLOW -->
+        <section>
+            <h2>How It Works</h2>
+            <div class="timeline" style="margin-top:10px">
+                <div class="step">
+                    <div class="num">1</div><strong>Register for Trial</strong>
+                    <p class="muted">Share your name & WhatsApp — get instant access.</p>
+                </div>
+                <div class="step">
+                    <div class="num">2</div><strong>Daily Practice</strong>
+                    <p class="muted">Live session link + 10‑min recorded videos.</p>
+                </div>
+                <div class="step">
+                    <div class="num">3</div><strong>Free Resources</strong>
+                    <p class="muted">Diet tips PDF & desk‑yoga micro breaks.</p>
+                </div>
+                <div class="step">
+                    <div class="num">4</div><strong>Unlock Premium</strong>
+                    <p class="muted">Choose a batch, get member perks, continue streak.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFITS -->
+        <section id="benefits">
+            <h2>What You Get in Trial</h2>
+            <div class="grid cols-3" style="margin-top:10px">
+                <div class="card">
+                    <h3>2× Live Classes</h3>
+                    <p class="muted">Join any two live sessions this week.</p>
+                </div>
+                <div class="card">
+                    <h3>5 Recorded Videos</h3>
+                    <p class="muted">Short follow‑along flows for busy days.</p>
+                </div>
+                <div class="card">
+                    <h3>Diet Tips PDF</h3>
+                    <p class="muted">Simple weekly plan to boost energy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCHEDULE -->
+        <section id="schedule">
+            <h2>Trial Week Schedule</h2>
+            <p class="muted">Pick your preferred slot. We’ll remind you on WhatsApp.</p>
+            <div class="grid cols-3" id="slots"></div>
+        </section>
+
+        <!-- PREMIUM (LOCKED UNTIL TRIAL END) -->
+        <section id="premium">
+            <h2>Premium Batches</h2>
+            <p class="muted">Unlock after your free trial, or use a code if you already decided.</p>
+            <div class="plans" id="plans">
+                <div class="plan" id="plan-starter">
+                    <h4>Starter</h4>
+                    <div class="price">₹799 <span class="muted">/month</span></div>
+                    <ul>
+                        <li>8 live classes / month</li>
+                        <li>Library access (10 videos)</li>
+                        <li>Email support</li>
+                    </ul>
+                    <div style="margin-top:12px"><a class="btn ok" data-plan="starter" href="#">Get Starter</a></div>
+                </div>
+                <div class="plan popular" id="plan-pro">
+                    <h4>Pro Yogi <span class="badge">Most Popular</span></h4>
+                    <div class="price">₹1,299 <span class="muted">/month</span></div>
+                    <ul>
+                        <li>Unlimited live classes</li>
+                        <li>Full library + new weekly</li>
+                        <li>WhatsApp support</li>
+                        <li>PDFs & challenges</li>
+                    </ul>
+                    <div style="margin-top:12px"><a class="btn ok" data-plan="pro" href="#">Join Pro</a></div>
+                </div>
+                <div class="plan" id="plan-11">
+                    <h4>1:1 Coaching</h4>
+                    <div class="price">₹899 <span class="muted">/session</span></div>
+                    <ul>
+                        <li>Personalized plan</li>
+                        <li>Progress tracking</li>
+                        <li>Flexible timing</li>
+                    </ul>
+                    <div style="margin-top:12px"><a class="btn ok" data-plan="one" href="#">Book 1:1</a></div>
+                </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <span class="chip">Have a code?</span>
+                <input id="unlockCode" placeholder="Enter unlock code"
+                    style="padding:10px 12px;border:1px solid var(--border);border-radius:12px;outline:none" />
+                <button class="btn" id="applyCode">Apply</button>
+                <span class="muted" id="discountNote" style="display:none">Special: 20% off valid for 48h after
+                    trial</span>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section>
+            <h2>What Students Say</h2>
+            <div class="grid cols-3" style="margin-top:10px">
+                <div class="card">
+                    <h3>Amazing Habit Builder</h3>
+                    <p class="muted">“In 7 days I felt lighter and more focused. Upgraded right away.”</p><span
+                        class="badge">★★★★★</span>
+                </div>
+                <div class="card">
+                    <h3>Beginner Friendly</h3>
+                    <p class="muted">“Clear cues in Hindi + English. No strain, only progress.”</p><span
+                        class="badge">★★★★★</span>
+                </div>
+                <div class="card">
+                    <h3>Flexible Timing</h3>
+                    <p class="muted">“Morning + late evening suits my work schedule.”</p><span
+                        class="badge">★★★★★</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section>
+            <h2>FAQ</h2>
+            <div class="grid cols-2" style="margin-top:10px">
+                <div class="card">
+                    <h3>What’s included in the free trial?</h3>
+                    <p class="muted">2 live classes, 5 recorded videos, diet tips PDF, and reminders.</p>
+                </div>
+                <div class="card">
+                    <h3>How do payments work?</h3>
+                    <p class="muted">We use secure Razorpay links. No auto‑debit. Cancel anytime.</p>
+                </div>
+                <div class="card">
+                    <h3>Do I need equipment?</h3>
+                    <p class="muted">Just a yoga mat and a quiet corner. Water bottle recommended.</p>
+                </div>
+                <div class="card">
+                    <h3>Is it suitable for beginners?</h3>
+                    <p class="muted">Yes. We progress gradually with safety tips and modifications.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="grid cols-2" style="margin-top:10px">
+                <div class="card">
+                    <h3>Write to Us</h3>
+                    <form id="contactForm">
+                        <label>Name<input required name="name" placeholder="Your full name"></label>
+                        <label style="margin-top:8px">Email<input required type="email" name="email"
+                                placeholder="you@example.com"></label>
+                        <label style="margin-top:8px">Message<textarea required name="message"
+                                placeholder="How can we help?"></textarea></label>
+                        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+                            <button class="btn" type="submit">Send Message</button>
+                            <a class="btn ghost" id="whatsappBtn" target="_blank">WhatsApp</a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Visit Studio</h3>
+                    <p class="muted">Sector 62, Noida • Mon–Sat 6:30–21:00</p>
+                    <iframe title="map" style="border:0;border-radius:12px;width:100%;height:260px" loading="lazy"
+                        allowfullscreen src="https://www.google.com/maps?q=Noida+Sector+62&output=embed"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- TRIAL MODAL -->
+    <div class="modal" id="trialModal" aria-hidden="true">
+        <div class="dialog">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div>
+                    <h3>Start Your 7‑Day Free Trial</h3>
+                    <p class="muted">Fill your details. Get instant access + WhatsApp group link.</p>
+                </div>
+                <button class="chip" id="closeTrial">Close</button>
+            </div>
+            <form id="trialForm" style="margin-top:12px">
+                <div class="grid2">
+                    <label>Full Name<input name="name" required placeholder="Your name"></label>
+                    <label>WhatsApp Number<input name="phone" required placeholder="10‑digit mobile"></label>
+                    <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+                    <label>Preferred Slot
+                        <select name="slot" id="slotSelect"></select>
+                    </label>
+                </div>
+                <label style="margin-top:8px">Goal (optional)
+                    <textarea name="goal" placeholder="Flexibility, stress relief, weight, back pain…"></textarea>
+                </label>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+                    <button class="btn ok" type="submit">Start Trial</button>
+                    <a class="btn ghost" id="joinWA" target="_blank">Join WhatsApp Group</a>
+                    <span class="muted">We’ll send reminders & resources there.</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ====== CONFIG (EDIT THESE) ======
+        const BRAND_NAME = 'Inner Glow Institute';
+        const WHATSAPP_NUMBER = '919999999999'; // with country code, no '+'
+        const WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/XXXXXXXXXXXXXXX';
+        const RAZORPAY_STARTER = 'https://rzp.io/l/innerglow-starter';
+        const RAZORPAY_PRO = 'https://rzp.io/l/innerglow-pro';
+        const RAZORPAY_ONE = 'https://rzp.io/l/innerglow-11';
+        const PREMIUM_UNLOCK_CODE = 'GLOW20'; // optional code to unlock premium early
+
+        // ====== DATA ======
+        const SLOTS = [
+            { id: 's1', title: 'Morning Hatha', day: 'Mon, Wed, Fri', time: '6:30–7:30 AM' },
+            { id: 's2', title: 'Evening Vinyasa', day: 'Tue, Thu', time: '7:00–8:00 PM' },
+            { id: 's3', title: 'Daily Meditation', day: 'Daily', time: '8:30–9:00 PM' },
+        ];
+
+        const TRIAL_DAYS = 7; // days
+
+        // ====== UTILS ======
+        const $ = (sel, root = document) => root.querySelector(sel);
+        const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+        const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+        function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800); }
+
+        // ====== INIT BRAND ======
+        $('#brandName').textContent = BRAND_NAME;
+
+        // ====== TRIAL MODAL ======
+        const trialModal = $('#trialModal');
+        $('#openTrialBtn').addEventListener('click', () => openTrial());
+        $('#startTrialHero').addEventListener('click', () => openTrial());
+        $('#closeTrial').addEventListener('click', () => closeTrial());
+        trialModal.addEventListener('click', (e) => { if (e.target === trialModal) closeTrial(); });
+
+        function openTrial() {
+            // fill slots
+            $('#slotSelect').innerHTML = SLOTS.map(s => `<option value="${s.id}">${s.title} • ${s.day} • ${s.time}</option>`).join('');
+            $('#joinWA').href = WHATSAPP_GROUP_LINK;
+            trialModal.classList.add('open');
+            trialModal.setAttribute('aria-hidden', 'false');
+        }
+        function closeTrial() { trialModal.classList.remove('open'); trialModal.setAttribute('aria-hidden', 'true'); }
+
+        // ====== TRIAL FORM SUBMIT ======
+        $('#trialForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target); const data = Object.fromEntries(fd.entries());
+            if (!/^\d{10}$/.test((data.phone || '').replace(/\D/g, ''))) { toast('Please enter a valid 10‑digit mobile number'); return; }
+            const startedAt = Date.now();
+            const expiresAt = startedAt + TRIAL_DAYS * 24 * 60 * 60 * 1000;
+            const record = { id: 'trial_' + startedAt, startedAt, expiresAt, ...data };
+            localStorage.setItem('trialUser', JSON.stringify(record));
+            renderTrial();
+            closeTrial();
+            toast('Trial started! Welcome 🎉');
+            // WhatsApp prefill to your admin number
+            const slotObj = SLOTS.find(s => s.id === record.slot);
+            const msg = encodeURIComponent(`New Trial Signup\nName: ${record.name}\nPhone: ${record.phone}\nEmail: ${record.email}\nSlot: ${slotObj.title} (${slotObj.day} ${slotObj.time})`);
+            window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg, '_blank');
+            // Open group link in new tab so they join immediately
+            window.open(WHATSAPP_GROUP_LINK, '_blank');
+        });
+
+        // ====== TRIAL STATUS CARDS + COUNTDOWN ======
+        function renderTrial() {
+            const wrap = $('#trialCards');
+            const rec = JSON.parse(localStorage.getItem('trialUser') || 'null');
+            wrap.innerHTML = '';
+            if (!rec) {
+                // Not started
+                wrap.innerHTML = `
+          <div class="card"><h3>Not Started</h3><p class="muted">Kick off your journey today.</p><button class="btn" id="startNow">Start Free Trial</button></div>
+          <div class="card"><h3>Perks</h3><p class="muted">2 live sessions • 5 recorded videos • Diet PDF</p></div>
+          <div class="card"><h3>Premium Unlock</h3><p class="muted">Unlocks automatically after the 7th day.</p></div>`;
+                $('#startNow').addEventListener('click', () => openTrial());
+                lockPremium(true);
+                $('#discountNote').style.display = 'none';
+                return;
+            }
+            const now = Date.now();
+            const leftMs = Math.max(0, rec.expiresAt - now);
+            const days = Math.floor(leftMs / 86400000);
+            const hrs = Math.floor((leftMs % 86400000) / 3600000);
+            const mins = Math.floor((leftMs % 3600000) / 60000);
+            const status = leftMs > 0 ? 'Active' : 'Ended';
+            const endsOn = fmtDate(rec.expiresAt);
+
+            wrap.appendChild(cardEl(`<h3>Trial: ${status}</h3><p class="muted">Name: ${rec.name}<br/>Slot: ${slotTitle(rec.slot)}</p>`));
+            wrap.appendChild(cardEl(`<h3>Ends On</h3><p class="muted">${endsOn}</p><div id="countdown" class="chip" style="margin-top:6px"></div>`));
+            wrap.appendChild(cardEl(`<h3>Actions</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="${WHATSAPP_GROUP_LINK}" target="_blank">Join Group</a><button class="btn warn" id="resetTrial">Reset Trial (demo)</button></div>`));
+
+            $('#resetTrial').addEventListener('click', () => { localStorage.removeItem('trialUser'); renderTrial(); toast('Trial reset (demo only)'); });
+
+            if (leftMs > 0) {
+                lockPremium(true);
+                tickCountdown();
+                $('#discountNote').style.display = 'none';
+            } else {
+                lockPremium(false);
+                // show 48h discount window
+                const discountTill = rec.expiresAt + 48 * 3600000;
+                if (Date.now() < discountTill) { $('#discountNote').style.display = 'inline'; }
+                $('#countdown').textContent = 'Trial ended';
+            }
+        }
+
+        function cardEl(html) { const d = document.createElement('div'); d.className = 'card'; d.innerHTML = html; return d; }
+        function slotTitle(id) { const s = SLOTS.find(x => x.id === id); return s ? `${s.title} • ${s.day} • ${s.time}` : '—'; }
+
+        function tickCountdown() {
+            const rec = JSON.parse(localStorage.getItem('trialUser') || 'null'); if (!rec) return;
+            const el = $('#countdown'); if (!el) return;
+            function step() {
+                const left = Math.max(0, rec.expiresAt - Date.now());
+                if (left <= 0) { renderTrial(); return; }
+                const d = Math.floor(left / 86400000), h = Math.floor((left % 86400000) / 3600000), m = Math.floor((left % 3600000) / 60000), s = Math.floor((left % 60000) / 1000);
+                el.textContent = `${d}d ${h}h ${m}m ${s}s left`;
+                requestAnimationFrame(() => setTimeout(step, 1000));
+            }
+            step();
+        }
+
+        // ====== LOCK / UNLOCK PREMIUM ======
+        function lockPremium(locked) {
+            ['plan-starter', 'plan-pro', 'plan-11'].forEach(id => {
+                const el = document.getElementById(id);
+                if (locked) { el.classList.add('locked'); } else { el.classList.remove('locked'); }
+            });
+        }
+
+        // Unlock via code
+        $('#applyCode').addEventListener('click', () => {
+            const code = ($('#unlockCode').value || '').trim();
+            if (code && code.toUpperCase() === PREMIUM_UNLOCK_CODE.toUpperCase()) {
+                localStorage.setItem('premiumUnlocked', '1');
+                lockPremium(false); toast('Premium unlocked ✅');
+            } else { toast('Invalid code'); }
+        });
+
+        // If previously unlocked
+        if (localStorage.getItem('premiumUnlocked') === '1') { lockPremium(false); }
+
+        // ====== SLOTS RENDER ======
+        function renderSlots() {
+            const host = $('#slots'); host.innerHTML = '';
+            SLOTS.forEach(s => {
+                const div = document.createElement('div'); div.className = 'card';
+                div.innerHTML = `<h3>${s.title}</h3><p class="muted">${s.day} • ${s.time}</p><button class="btn" data-slot="${s.id}">Choose Slot</button>`;
+                host.appendChild(div);
+            });
+            $$('#slots .btn').forEach(b => b.addEventListener('click', () => { openTrial(); $('#slotSelect').value = b.getAttribute('data-slot'); }));
+        }
+
+        // ====== PREMIUM BUTTONS → PAYMENT LINKS ======
+        $$('#plans .btn.ok').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const rec = JSON.parse(localStorage.getItem('trialUser') || 'null');
+                const locked = $('#plan-pro').classList.contains('locked');
+                if (locked) { toast('Complete the 7‑day trial or use unlock code to proceed'); return; }
+                const plan = btn.getAttribute('data-plan');
+                let link = RAZORPAY_PRO;
+                if (plan === 'starter') link = RAZORPAY_STARTER;
+                if (plan === 'one') link = RAZORPAY_ONE;
+                // optional: add prefill query params for tracking
+                const name = rec ? encodeURIComponent(rec.name) : '';
+                window.open(link + (name ? `?name=${name}` : ''), '_blank');
+            });
+        });
+
+        // ====== CONTACT FORM ======
+        $('#contactForm').addEventListener('submit', (e) => { e.preventDefault(); toast('Thanks! We will reply within 24 hours.'); e.target.reset(); });
+        $('#whatsappBtn').href = 'https://wa.me/' + WHATSAPP_NUMBER;
+
+        // ====== BOOT ======
+        renderSlots();
+        renderTrial();
+    </script>
+</body>
+
+</html>
